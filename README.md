@@ -1,8 +1,8 @@
 # Asynchronous Job Submission System (C++ / `google/net_http`)
 
-This repository contains the demo asynchronous job submission service built in C++ on top of [`google/net_http`](https://github.com/google/net_http).
+This repository contains the demo asynchronous job submission service built in C++ with CMake on top of [`google/net_http`](https://github.com/google/net_http).
 
-## Milestone 1A — Formal C++ Job Service API
+## Formal C++ Job Service API (Review PR)
 
 The public C++ interface lives under `job_service/public/` and maps 1:1 to the `v1` JSON REST API specification:
 
@@ -26,10 +26,12 @@ The public C++ interface lives under `job_service/public/` and maps 1:1 to the `
 | `GET /v1/job-types` | `HandleListJobTypes` | `ListJobTypes()` |
 | `GET /healthz` | `HandleHealthz` | `IsHealthy()` |
 
-### Build & Verify API Headers
+### Build & Verify API Headers (CMake)
 
-With Bazel:
+Prerequisites: CMake >= 3.16, a C++17 compiler, and Abseil (`libabsl-dev` on Debian/Ubuntu). `google/net_http` is fetched automatically via CMake `FetchContent` (or pass `-DNET_HTTP_SOURCE_DIR=/path/to/net_http` to use a local checkout).
 
 ```bash
-bazel test //job_service/public:api_compile_test
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
