@@ -14,10 +14,14 @@ namespace job_service {
 
 // Configuration for the Phase 1 in-process single-node JobService.
 struct JobServiceOptions {
-  // Number of background worker threads executing queued jobs concurrently.
-  int num_worker_threads = 4;
+  // Maximum number of concurrent job executions.
+  // 0 (default in Phase 1) means unlimited concurrency (each ready job runs
+  // without a fixed worker-thread cap). Positive values bound concurrency to a
+  // fixed worker pool of this size.
+  int num_worker_threads = 0;
   // Maximum number of queued jobs before SubmitJob() returns kQueueSaturated.
-  size_t max_queue_size = 1024;
+  // 0 (default in Phase 1) means unlimited queue size.
+  size_t max_queue_size = 0;
   // Default Retry-After hint returned to polling clients for active jobs.
   absl::Duration default_poll_retry_after = absl::Seconds(2);
   // Interval for background eviction of expired terminal jobs.
@@ -50,10 +54,27 @@ class JobServiceInterface {
 
   // ---- Setup & Lifecycle ----
 
-  // Registers a pluggable handler for the job type returned by
-  // handler->Describe().type. Must be called before Start().
-  // Returns false if `handler` is null, its type is empty, a handler for that
-  // type is already registered, or Start() has already been called.
+  // Registers a pluggable handler keyed by the exact job type string returned
+  // by handler->Describe().type (e.g. "demo.echo", "demo.sleep").
+  //
+  // Dispatching flow (JSON submission -> JobHandler):
+  // 1. Registration (before Start()): handlers are stored in an in-memory map
+  //    keyed by exact `type` string; the registry becomes read-only on Start().
+  // 2. HTTP ingress (POST /v1/jobs): JobHttpHandlerInterface parses the JSON
+  //    body, extracts top-level "type" and "input" (plus optional "options",
+  //    "callback", "metadata", and Idempotency-Key), and builds
+  //    SubmitJobRequest.
+  // 3. Lookup & synchronous validation (SubmitJob): JobService performs an
+  //    exact-match lookup on request.type (returning kUnknownJobType / 422 if
+  //    unregistered), invokes handler->ValidateInput(request.input) on the
+  //    request thread (returning kInvalidJobInput / 422 on error), merges
+  //    omitted options with handler/service defaults, and schedules the job.
+  // 4. Async execution: the execution thread looks up the same JobHandler* by
+  //    job.type and invokes handler->Execute(job.input, &context).
+  //
+  // Must be called before Start(). Returns false if `handler` is null, its
+  // type is empty, a handler for that type is already registered, or Start()
+  // has already been called.
   virtual bool RegisterHandler(std::unique_ptr<JobHandler> handler) = 0;
 
   // Starts the worker pool and TTL reaper. Returns false on invalid options or

@@ -201,6 +201,11 @@ int main() {
   assert(ErrorCodeToHttpStatus(ErrorCode::kQueueSaturated) ==
          net_http::HTTPStatusCode::SERVICE_UNAV);
 
+  // Verify Phase 1 unlimited defaults.
+  job_service::JobServiceOptions default_opts;
+  assert(default_opts.num_worker_threads == 0);
+  assert(default_opts.max_queue_size == 0);
+
   // Verify interface instantiations and ServiceResult semantics.
   StubJobService service;
   assert(service.RegisterHandler(
