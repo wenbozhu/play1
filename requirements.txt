@@ -1,0 +1,7 @@
+# Core free Python dependencies for IAI League AI Engineers (Term 1)
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+Pillow>=10.0
+jupyter>=1.0
+pytest>=8.0

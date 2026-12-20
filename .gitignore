@@ -5,3 +5,29 @@
 *.so
 *.out
 build/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets & credentials (NEVER commit API keys or tokens)
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+
+# Large raw image datasets & archives (document download link in README.md instead)
+data/raw/
+data/augmented/
+*.zip
+*.tar.gz
+*.tgz
+*.7z
