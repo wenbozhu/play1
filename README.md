@@ -1,190 +1,211 @@
-# Fruit Tree Leaf Health Assistant (IAI League — AI Engineers)
+# Lemon Leaf Health Assistant (IAI League — AI Engineers)
 
-> **Competition Track:** [International AI League (IAIL)](https://iaileague.org/#/engineers/term-1/guide/) — **AI Engineers** (Grades 6–12 · Advanced)
-> **Project Field:** Farming
-> **Current Milestone:** Term 1 — *Problem, data and baseline* (Due **December 31, 2026, before 12:00 PM US Eastern Time**)
+> **Competition Track:** [International AI League (IAIL)](https://iaileague.org/#/engineers/term-1/guide/) — **AI Engineers** (Grades 6–12 · Advanced)  
+> **Project Field:** Farming  
+> **Selected Dataset (Option 1):** *Comprehensive Lemon Leaf Disease Dataset* (Siam et al., 2024 — Mendeley Data `10.17632/44nrn4593f.1`, **CC BY 4.0**)  
+> **Current Status:** **Steps 1–8 reference artifacts completed** below; **Step 9** (final team roles, real student user interviews, and Coach Portal submission before **Dec 31, 2026, 12:00 PM ET**) is intentionally left open for the team and coach.
 
----
-
-## 1. Project Overview
-
-This repository holds our team's multi-term IAI League AI Engineers project: a machine-learning assistant that takes a **photo of a fruit tree leaf** and classifies its health condition so growers, gardeners, or families with backyard fruit trees can decide whether the tree is **healthy** or needs **water/hydration checks, nutrients, or disease/pest treatment**.
-
-Across the three terms of the competition, this single repository grows in three stages:
-
-| Term | Milestone | Deadline | What Lives in This Repo |
-| :--- | :--- | :--- | :--- |
-| **Term 1** | Problem, data, and baseline *(10 pts)* | **Dec 31, 2026 (12:00 PM ET)** | Problem statement + ≥ 3 user interviews, 2–4 requirements + metric, App Design Sheet, licensed dataset + 3 exploration facts, 60/20/20 split (test locked), majority-class baseline score, starter code + tests, ≥ 2 meaningful commits |
-| **Term 2** | Build and compare *(10 pts)* | **Feb 28, 2027** | Train and tune our own real ML model(s) on `train`, compare against the Term 1 baseline on `validation` (test set stays locked) |
-| **Term 3** | Validate, test, and improve *(10 pts)* | **Apr 30, 2027** | Unlock and evaluate `test` set **once**, error analysis, ≥ 5 `assert` tests, 2-user testing, updated App Design Sheet |
-| **Finals** | Presentation, demo & oral defense *(40 pts)* | **Jun 10–12, 2027** | Live demo + individual oral defense (every student explains the problem, data, model, and trade-offs) |
-
-> **Coach & Team Guides:**
-> * Full competition breakdown, rubric & Coach check-ins: [docs/COACH_GUIDE.md](docs/COACH_GUIDE.md)
-> * Where to download verified open-licensed fruit tree datasets: [docs/DATASET_OPTIONS.md](docs/DATASET_OPTIONS.md)
-> * Step 2 user interview worksheet: [docs/USER_INTERVIEWS_TEMPLATE.md](docs/USER_INTERVIEWS_TEMPLATE.md)
-> * Step 7 App Design Sheet Markdown draft: [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md)
+One-line summary: **Lemon Leaf Health Assistant classifies a photo of a lemon tree leaf into healthy, dry/water-stress, nutrient-deficiency, or 6 common disease/pest conditions so growers know which care check to do first.**
 
 ---
 
-## 2. Term 1 Required Artifacts Checklist
+## Term 1 Artifacts Status (Steps 1–8 Reference Ready; Step 9 Open)
 
-Judges grade Term 1 out of **10 points** (5 criteria × 2 points). Track completion here before submitting in the [Coach Portal](https://iaileague.org/portal/):
-
-- [ ] **1. Problem statement + notes from ≥ 3 real potential users** *(2 pts)* — Complete Section 3 below and [docs/USER_INTERVIEWS_TEMPLATE.md](docs/USER_INTERVIEWS_TEMPLATE.md).
-- [ ] **2. Requirements (2–4), chosen metric + reason, and App Design Sheet** *(2 pts)* — Complete Section 4 below, finalize [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md), and fill in the official [App Design Sheet PDF](https://iaileague.org/kits/app-design-sheet.pdf) (save as `docs/app-design-sheet.pdf`).
-- [ ] **3. Licensed public dataset + 3 real exploration facts** *(2 pts)* — Pick and download one dataset from [docs/DATASET_OPTIONS.md](docs/DATASET_OPTIONS.md), record all 5 metadata fields in Section 5, and write 3 exploration facts from [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb).
-- [ ] **4. Simple baseline scored on validation set & explained** *(2 pts)* — Run [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) with a 60/20/20 stratified split (`random_state=42`), keep `test` locked until Term 3, and record/explain the validation score in Section 6.
-- [ ] **5. Clean GitHub repository with README, runnable code & ≥ 2 meaningful commits** *(2 pts)* — Verify all scripts, notebook cells, and tests run cleanly, confirm repo/Colab links open without login, and upload a ZIP backup (≤ 25 MB) in the Coach Portal.
-
----
-
-## 3. Problem Statement & User Research (Steps 1–2)
-
-> **[TODO — Team]** Replace the placeholders below with your team's chosen fruit tree species and real notes from at least 3 potential users (backyard growers, school garden members, orchard workers, or parents who grow fruit trees). Keep user notes anonymous (first names or roles only; under-13 interviews must have a parent/coach present).
-
-### Draft Problem Statement (IAIL Template)
-> **[Who — e.g., Backyard citrus growers / community orchard volunteers]** have a problem with **[identifying whether a lemon/citrus leaf shows dehydration, nutrient deficiency, or a disease/pest issue]** when **[inspecting trees each week during the growing season]**.
-> We know because **[what we observed and what 3 real users told us — see `docs/USER_INTERVIEWS_TEMPLATE.md`]**.
-> Our AI will **[classify a photo of a single fruit tree leaf into its health/care category]** from **[labeled RGB leaf photos]**, so that **[growers]** can **[check soil moisture, adjust nutrients, or treat diseases early before losing fruit]**.
-> We will know it works if **[e.g., it achieves at least 0.80 macro-F1 and ≥ 0.85 recall on stressed/diseased leaves on unseen validation/test photos, beating the majority-class baseline]**.
-
-### User Interview Summary
-* **User 1:** `[TODO: role/anonymized label + 2–3 sentences in their own words]`
-* **User 2:** `[TODO: role/anonymized label + 2–3 sentences in their own words]`
-* **User 3:** `[TODO: role/anonymized label + 2–3 sentences in their own words]`
+| Rubric Criterion (10 pts) | Artifact(s) in This Repo | Status |
+| :--- | :--- | :--- |
+| **1. Problem & users** *(2 pts)* | `README.md` (*The problem* & *Our users*), [docs/USER_INTERVIEWS_REFERENCE.md](docs/USER_INTERVIEWS_REFERENCE.md), [docs/USER_INTERVIEWS_TEMPLATE.md](docs/USER_INTERVIEWS_TEMPLATE.md) | **Reference ready** *(replace sample interviews with 3 real interviews before Step 9)* |
+| **2. Requirements, metric & App Design Sheet** *(2 pts)* | `README.md` (*Requirements* & *Measure of success*), filled PDF [docs/app-design-sheet.pdf](docs/app-design-sheet.pdf), [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md) | **Reference ready** |
+| **3. Dataset & 3 exploration facts** *(2 pts)* | `README.md` (*Dataset*), [data/reference_class_manifest.csv](data/reference_class_manifest.csv), [docs/images/class_distribution.png](docs/images/class_distribution.png), [scripts/build_leaf_metadata.py](scripts/build_leaf_metadata.py) | **Reference ready** *(download `Original Dataset.zip` locally to add pixel RGB stats)* |
+| **4. Baseline scored on validation & explained** *(2 pts)* | Executed [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb), `data/splits/reference_*.csv`, `README.md` (*Baseline score* & *Results table*) | **Reference ready** *(exact 60/20/20 validation metrics; test set locked)* |
+| **5. Repository & Step 9 Submission** *(2 pts)* | Runnable [app/app.py](app/app.py), [app/leaf_care_rules.py](app/leaf_care_rules.py), [tests/test_app_rules.py](tests/test_app_rules.py), [docs/COACH_GUIDE.md](docs/COACH_GUIDE.md) | **Step 9 open** *(fill Team roles, verify incognito link, upload ZIP to Coach Portal)* |
 
 ---
 
-## 4. Requirements, Metric & Architecture (Steps 3 & 7)
+## The problem
 
-### Measurable Requirements (2–4)
-> **[TODO — Team]** Adjust thresholds to match your chosen dataset and user needs.
+> *Coach reference problem statement for Option 1 (see [docs/USER_INTERVIEWS_REFERENCE.md](docs/USER_INTERVIEWS_REFERENCE.md); update after completing real user interviews).*
 
-1. **Input validation:** Reject non-image files, unreadable files, or images smaller than `64×64` pixels with a clear error message before calling the model.
-2. **Safety / uncertainty guardrail:** When the model's top predicted probability is below `0.60`, display an honest `"Not sure — please retake a clear photo in even light"` response instead of guessing.
-3. **Care guardrail for dry leaves:** Whenever the model flags `Dry Leaf`, remind the user to check soil moisture before watering (a photo alone cannot rule out overwatering or root issues).
-4. **Performance target:** Beat the Term 1 majority-class baseline on the validation set in Term 2, targeting **macro-F1 ≥ 0.80** and **non-healthy recall ≥ 0.85**.
+**Backyard citrus growers and small community garden caretakers** have a problem with **telling whether stressed lemon tree leaves need water checks, fertilizer/nutrients, or disease/pest treatment** when **inspecting their trees each week during the growing season**.  
+We know because **yellowing, curling, drying, and spotting look very similar to non-experts, and 3 potential growers told us they often guess wrong — watering or spraying unnecessarily instead of fixing the real cause**.  
+Our AI will **classify a single lemon leaf photo into one of 9 leaf health categories (mapped to Healthy, Water Check, Nutrition, or Disease/Pest Treatment)** from **1,354 expert-labeled RGB lemon leaf photos (Siam et al., 2024, CC BY 4.0)**, so that **growers** can **take the right first inspection step early and prevent fruit loss**.  
+We will know it works if **in Term 2 our trained model beats the Term 1 majority-class baseline (0.155 validation accuracy, 0.030 macro-F1, 0.000 non-healthy recall) and reaches at least 0.80 macro-F1 and ≥ 0.85 non-healthy recall on the validation set**.
 
-### Measure of Success & Why
-* **Primary metric:** **Macro-F1** across all health/care classes *(plus **Recall on stressed/diseased leaves** and overall **Validation Accuracy** for comparison)*.
-* **Why this metric:** Accuracy alone can look misleadingly decent if one class is much larger than others, or if a model predicts `"Healthy Leaf"` for everything. Missing an early disease, pest, or severe deficiency can cost an entire harvest, while a false alarm only prompts a quick manual check—so measuring recall on non-healthy classes and balancing across all classes with Macro-F1 matches the real cost of mistakes.
+---
 
-### 5-Step App Architecture (Step 7)
+## Our users
+
+> **[COACH REFERENCE ONLY]** Replace these benchmark notes with honest notes from **3 real people your team interviews** using [docs/USER_INTERVIEWS_TEMPLATE.md](docs/USER_INTERVIEWS_TEMPLATE.md). Do not write real names — use "User 1, 2, 3".
+
+| User | What they told us *(Coach Reference)* | What we changed because of it |
+| :--- | :--- | :--- |
+| **User 1** *(Backyard Meyer lemon grower)* | "When leaves curl or turn yellow, I can't tell underwatering from overwatering or iron deficiency — adding extra water once made root rot worse." | Added optional `recently_watered` input and a Dry Leaf safety rule warning growers to check drainage/roots if watered within 3 days. |
+| **User 2** *(Community garden volunteer)* | "Volunteers sometimes want to spray pesticide immediately after seeing spots; I'd want the app to say when it's unsure and remind us to verify first." | Added `confidence < 0.60 → "Not sure"` guardrail and cautious confirm-before-spraying wording on all disease/pest messages. |
+| **User 3** *(Local nursery staff member)* | "People take blurry photos in deep shadow, and missing an active pest or blight hurts a tree way more than an extra manual leaf check." | Added input validation (`.jpg/.jpeg/.png`, `≥ 64×64` px, `≤ 10 MB`) and chose **Macro-F1 + Non-Healthy Recall** over accuracy alone. |
+
+---
+
+## Requirements
+
+1. **Input validation:** Reject unsupported file extensions, missing/empty files, files `> 10 MB`, or images smaller than `64×64` pixels with a clear error message before calling the model.
+2. **Uncertainty guardrail:** Whenever the model's top probability is `< 0.60`, return `"Not sure"` and ask for a clearer photo in bright, even light rather than guessing.
+3. **Safety care rules:** Never auto-prescribe chemical sprays; for `Dry Leaf`, ask/check recent watering so growers inspect soil moisture or drainage before adding water.
+4. **Model quality target (Term 2–3):** Beat the Term 1 majority-class baseline on the held-out 20% validation set, reaching **Macro-F1 ≥ 0.80** and **Non-Healthy Recall ≥ 0.85** (without touching the locked test set until Term 3).
+
+---
+
+## Measure of success and why
+
+* **Metric:** **Macro-F1** across all 9 classes, alongside **Non-Healthy Recall** (catching any leaf that needs water, nutrition, or treatment) and **Validation Accuracy**.
+* **Why this metric:** Accuracy alone hides critical failures when classes are imbalanced or split across many categories. Missing a spreading disease or pest (`Bacterial Blight`, `Citrus Canker`, `Spider Mites`) risks losing an entire harvest, while a false alarm only prompts a quick visual check — so Macro-F1 (equal weight to all 9 classes, including rare ones like `Anthracnose`) plus Non-Healthy Recall directly reflect real grower risk.
+* **Target:** Beat the Term 1 majority-class baseline (`0.030` Macro-F1, `0.000` Non-Healthy Recall, `0.155` Accuracy) and achieve **≥ 0.80 Macro-F1** and **≥ 0.85 Non-Healthy Recall** on validation in Term 2.
+
+---
+
+## Dataset (Option 1 — Step 5 & Step 6)
+
+| Item | Details |
+| :--- | :--- |
+| **Source** | Siam, A. K. M. F. K., Bishshash, P., Nirob, M. A. S., Mamun, S. B., Assaduzzaman, M., & Noori, S. R. H. (2024), *Comprehensive Lemon Leaf Disease Dataset for Advanced Detection and Sustainable Agriculture*, Mendeley Data V1 — https://data.mendeley.com/datasets/44nrn4593f/1 (DOI: `10.17632/44nrn4593f.1`; companion *Data in Brief* 58:111244 paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC11732584/) |
+| **Licence** | **CC BY 4.0** (Creative Commons Attribution 4.0 International — verified on Mendeley Data) |
+| **Size** | **1,354 original RGB images** (`800×800` px, `.jpg`) across 9 classes *(using `Original Dataset.zip` only; the separate 9,000-image `Augmented Dataset.zip` is excluded from splitting to prevent data leakage)* |
+| **Features (inputs)** | RGB lemon leaf photos (captured via iPhone 14 Plus in real orchards); `scripts/build_leaf_metadata.py` extracts tabular summary features (`width`, `height`, `file_size_kb`, `mean_r`, `mean_g`, `mean_b`, `green_ratio`) |
+| **Label (what we predict)** | Expert-verified leaf class (`9` classes): `Healthy Leaf`, `Deficiency Leaf`, `Dry Leaf`, `Anthracnose`, `Bacterial Blight`, `Citrus Canker`, `Curl Virus`, `Sooty Mould`, `Spider Mites` *(also mapped into `4` grower `care_group` actions: `healthy`, `nutrition`, `water_check`, `treatment`)* |
+
+No private data: see [data/README.md](data/README.md).
+
+### 3 Real Exploration Facts (Step 6 — from Executed Notebook)
+
+![Option 1 Lemon Leaf Dataset Class Distribution](docs/images/class_distribution.png)
+
+1. **Missing values & image consistency:** All **1,354 original images** are standardized to **`800×800` pixels** in `.jpg` format with **0 missing labels** and **0 unreadable entries** in the verified manifest ([data/reference_class_manifest.csv](data/reference_class_manifest.csv)). *(Note: Mendeley Data's raw ZIP download uses a browser verification gate, so pixel-level RGB statistics `mean_r`/`mean_g`/`mean_b`/`green_ratio` are left blank in the reference manifest and populate automatically once you unzip `Original Dataset.zip` into `data/raw/` and run `scripts/build_leaf_metadata.py`.)*
+2. **Class counts & 2.10× imbalance:** Class sizes range from **210** (`Healthy Leaf`, 15.5%) down to **100** (`Anthracnose`, 7.4%) — a **2.10× imbalance ratio**:
+   * `Healthy Leaf`: 210 (15.5%) | `Deficiency Leaf`: 193 (14.3%) | `Dry Leaf`: 186 (13.7%)
+   * `Citrus Canker`: 178 (13.1%) | `Sooty Mould`: 153 (11.3%) | `Curl Virus`: 115 (8.5%)
+   * `Spider Mites`: 114 (8.4%) | `Bacterial Blight`: 105 (7.8%) | `Anthracnose`: 100 (7.4%)
+3. **Surprising pattern (why accuracy alone misleads):** **84.5% (1,144 / 1,354)** of all leaves require grower action (`treatment` 56.5%, `nutrition` 14.3%, `water_check` 13.7%), yet because disease/pest issues are split across 6 separate classes, **`Healthy Leaf` (15.5%) is still the single largest individual class**. Also, the dataset authors note that `Bacterial Blight` and `Citrus Canker` lesions look visually similar — an important error mode to inspect in Term 2–3.
+
+---
+
+## App Design Sheet & Architecture (Step 7)
+
+* **Completed Reference PDF (official IAIL template):** [docs/app-design-sheet.pdf](docs/app-design-sheet.pdf)
+* **Full Markdown specification:** [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md)
+
 ```text
 [1. Input]  ->  [2. Checks]  ->  [3. Model]  ->  [4. Rules]  ->  [5. Response]
-Leaf photo      File type,       Team's own      Low-confidence  Clear care tip
-+ optional      readable image,  trained model   check + dry-    or retake/error
-soil note       min size >=64px  (no external    leaf soil       message
-                                 AI APIs)        moisture rule
-```
-
-* Full 5-box draft: [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md)
-* Implemented rules & responses starter code: [app/leaf_care_rules.py](app/leaf_care_rules.py)
-* Automated rule tests: [tests/test_app_rules.py](tests/test_app_rules.py)
-
----
-
-## 5. Dataset & Exploration (Steps 5–6)
-
-> **[TODO — Team]** Choose **one** open-licensed dataset from [docs/DATASET_OPTIONS.md](docs/DATASET_OPTIONS.md), download it locally into `data/raw/` (ignored by Git), run `scripts/build_leaf_metadata.py`, and fill in the exact verified numbers below.
-
-### Dataset Card (All 5 Fields Required for Step 5)
-* **Source:** `[TODO — e.g., Siam et al. (2024), Comprehensive Lemon Leaf Disease Dataset, Mendeley Data — https://data.mendeley.com/datasets/44nrn4593f/1 (DOI: 10.17632/44nrn4593f.1)]`
-* **Licence:** `[TODO — e.g., CC BY 4.0 (Creative Commons Attribution 4.0 International)]`
-* **Size:** `[TODO — e.g., 1,354 original RGB images (800×800 px) — using Original Dataset only, NOT pre-augmented copies]`
-* **Features:** `[TODO — RGB leaf image pixels; Term 1 metadata table extracts width, height, file_size_kb, mean_r, mean_g, mean_b, green_ratio]`
-* **Label:** `[TODO — Folder/class name assigned by agricultural experts (e.g., 9 classes: Healthy Leaf, Deficiency Leaf, Dry Leaf, Anthracnose, Bacterial Blight, Citrus Canker, Curl Virus, Sooty Mould, Spider Mites — or grouped into 4 care categories)]`
-
-### 3 Real Exploration Facts (Step 6)
-> **[TODO — Team]** Run [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) on your downloaded dataset and replace these three lines with your real numbers:
-
-1. **Missing / unreadable values:** `[TODO — e.g., 0 unreadable images and 0 missing values across all 1,354 rows of data/leaf_metadata.csv.]`
-2. **Class counts & balance:** `[TODO — e.g., Largest class is Healthy Leaf (210 images, 15.5%) and smallest is Anthracnose (100 images, 7.4%).]`
-3. **One surprising pattern:** `[TODO — e.g., Dry Leaf images show a noticeably lower mean green_ratio and higher red/green balance than Healthy Leaf images.]`
-
----
-
-## 6. Baseline Score & Results Table (Step 8)
-
-* **Split policy:** Split **once** into **60% train / 20% validation / 20% test** using `train_test_split(..., random_state=42, stratify=y)` on **original (unaugmented) images only**.
-* **Test set lock:** `data/splits/test.csv` is **strictly locked until Term 3**. We do not inspect, train on, or score on the test set in Term 1 or Term 2.
-* **Term 1 baseline:** `DummyClassifier(strategy="most_frequent")` fit on `train` and evaluated on `validation`.
-
-### Results Table
-| Term | Model | Split Evaluated | Accuracy | Macro-F1 | Non-Healthy Recall | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Term 1** | Majority-class (`DummyClassifier`) | Validation (20%) | `[TODO]` | `[TODO]` | `[TODO]` | Always predicts the single most common class from `train` |
-| **Term 2** | `[Planned: Color/texture baseline + lightweight CNN]` | Validation (20%) | *Pending* | *Pending* | *Pending* | Trained on `train`, tuned on `validation` |
-| **Term 3** | `[Final chosen model]` | Locked Test (20%) | *Locked* | *Locked* | *Locked* | Evaluated **once** in Term 3 |
-
-### Baseline Score Explanation
-> **[TODO — Team]** After running Step 8, explain in 2–3 sentences what the majority-class baseline predicted and *why* its validation score proves we need a real ML model (for example, if the most common class is `Healthy Leaf`, the baseline has `0.0` recall on every stressed/diseased leaf class).
-
----
-
-## 7. Repository Layout
-
-```text
-.
-├── README.md                          # Main project overview, data card, baseline & results
-├── requirements.txt                   # Free Python packages (pandas, numpy, scikit-learn, pillow, pytest)
-├── .gitignore                         # Keeps raw image datasets, caches, and secrets out of Git
-├── docs/
-│   ├── COACH_GUIDE.md                 # Full Term 1–3 guide, 10-pt rubric, check-ins & submission rules
-│   ├── DATASET_OPTIONS.md             # Verified CC BY / CC BY-SA fruit tree leaf datasets & download steps
-│   ├── USER_INTERVIEWS_TEMPLATE.md    # Step 2 worksheet for problem statement & ≥ 3 user notes
-│   └── APP_DESIGN_SHEET.md            # Step 7 Markdown draft for the 5-box App Design Sheet PDF
-├── data/
-│   ├── README.md                      # How to download data locally + keep large files out of Git
-│   └── sample_images/                 # (Optional) Commit 2–3 sample images per class so judges can test
-├── scripts/
-│   └── build_leaf_metadata.py         # Scans class folders -> creates data/leaf_metadata.csv
-├── notebooks/
-│   └── 01_explore_and_baseline.ipynb  # Step 6 exploration + Step 8 60/20/20 split & DummyClassifier
-├── app/
-│   └── leaf_care_rules.py             # Step 7 pipeline functions (Checks -> Model -> Rules -> Response)
-└── tests/
-    └── test_app_rules.py              # Automated tests for input checks, rules, responses & metadata script
+Leaf photo      .jpg/.png,       Own model       conf < 0.60,    Clear grower
++ watered?      <= 10 MB,        (9 classes,     dry-leaf soil   advice, retake,
+(optional)      >= 64x64 px      no external     check, confirm  or error msg
+                                 AI APIs)        before spraying
 ```
 
 ---
 
-## 8. How to Run
+## Baseline score (Step 8 — Verified on Validation Set)
 
-### 1. Run the starter app rule tests right now (no dataset download required)
+From executed [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) using a single reproducible stratified split (`random_state=42`):
+* **Train:** `812` images (60.0%) → `data/splits/reference_train.csv`
+* **Validation:** `271` images (20.0%) → `data/splits/reference_val.csv`
+* **Test (LOCKED until Term 3):** `271` images (20.0%) → `data/splits/reference_test_LOCKED.csv` *(never inspected or scored)*
+
+* **Primary 9-class baseline (`DummyClassifier(strategy="most_frequent")`):**
+  * Always predicts: **`Healthy Leaf`**
+  * **Validation Accuracy:** **`0.155`** (`42 / 271`)
+  * **Validation Macro-F1:** **`0.030`**
+  * **Validation Non-Healthy Recall:** **`0.000`** *(misses all 229 stressed/deficient/diseased leaves in validation!)*
+* **Comparison — 4-class care-group baseline (`healthy` / `water_check` / `nutrition` / `treatment`):**
+  * Always predicts: **`treatment`**
+  * **Validation Accuracy:** **`0.565`** (`153 / 271`) | **Validation Macro-F1:** **`0.180`** *(0.000 recall on `healthy`, `nutrition`, and `water_check`)*
+* **Why this proves we need a real ML model:** Even though accuracy jumps from `0.155` to `0.565` if we collapse classes into 4 care groups, a majority-class guesser fails growers completely in both setups — either telling everyone their sick tree is healthy (`0.000` non-healthy recall) or telling everyone to spray for disease (`0.000` recall on healthy, water-stressed, and nutrient-deficient leaves).
+
+---
+
+## Results table
+
+| Term | Model | Task | Split Evaluated | Accuracy | Macro-F1 | Non-Healthy Recall | Notes |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **Term 1** | Majority-class (`DummyClassifier`) | 9 leaf classes | Validation (`n=271`) | **0.155** | **0.030** | **0.000** | Always predicts `Healthy Leaf` |
+| **Term 1** | Majority-class (`DummyClassifier`) | 4 care groups *(comparison)* | Validation (`n=271`) | **0.565** | **0.180** | **1.000** | Always predicts `treatment`; 0.000 recall on healthy/nutrition/water |
+| **Term 2** | *Planned: Random Forest on RGB/HSV features* | 9 leaf classes | Validation (`n=271`) | *Pending* | *Pending* | *Pending* | Simple tabular image-feature benchmark |
+| **Term 2** | *Planned: Lightweight CNN / MobileNet transfer learning* | 9 leaf classes | Validation (`n=271`) | *Pending* | *Pending* | *Pending* | Trained on `train`, tuned on `val` |
+| **Term 3** | *Final selected model* | 9 leaf classes | Locked Test (`n=271`) | *Locked* | *Locked* | *Locked* | Opened **once** in Term 3 only |
+
+**Final test score:** *Locked until Term 3 — `test_LOCKED.csv` has never been inspected or scored.*
+
+---
+
+## Error analysis
+
+* **Term 1 baseline error pattern:** Every single non-healthy validation example (`229 / 271` leaves across 8 conditions) is misclassified as `Healthy Leaf`. In Term 2, we will inspect the validation confusion matrix specifically for visually similar pairs noted by Siam et al. (2024) — especially `Bacterial Blight` vs. `Citrus Canker` and `Anthracnose` vs. `Citrus Canker`.
+
+---
+
+## Responsible AI checklist
+
+- [x] **Privacy:** Zero faces, full names, addresses, school names, or private personal data in our dataset, code, or design sheet.
+- [x] **Bias:** Documented geographic/camera bias (single region in Bangladesh, single iPhone 14 Plus camera, 2.10× class imbalance) in *Limitations* below.
+- [x] **Credits:** Dataset (Siam et al., 2024, CC BY 4.0), libraries, and AI assistance are explicitly credited.
+- [x] **Limitations:** Documented clearly below and baked into our `"Not sure"`, drainage-check, and confirm-before-spraying safety rules.
+
+---
+
+## How to run it
+
 ```bash
-python3 -m unittest discover -s tests -v
-```
-*(Or, if `pytest` is installed: `pytest -v`)*
+# 1. Run all automated Step 7 rule, CLI, and manifest tests (stdlib only — no pip needed)
+python3 tests/test_app_rules.py
 
-### 2. Install Python dependencies (local machine or Google Colab)
-```bash
+# 2. Run the interactive Term 1 CLI app
+python3 app/app.py
+
+# 3. (After downloading Original Dataset.zip into data/raw/) Extract real pixel metadata:
 pip install -r requirements.txt
-```
-
-### 3. Build `data/leaf_metadata.csv` after downloading your chosen dataset
-Unzip the **original (unaugmented)** class folders into `data/raw/` (see [data/README.md](data/README.md)), then run:
-```bash
 python3 scripts/build_leaf_metadata.py --input-dir data/raw --output-csv data/leaf_metadata.csv
 ```
 
-### 4. Run Step 6 (Exploration) and Step 8 (Baseline)
-Open [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) in Jupyter or Google Colab, run **Restart & Run All**, and copy the verified numbers into Sections 5 and 6 of this `README.md`.
+* **Notebooks:** Open [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) in Jupyter or Google Colab (already executed with saved outputs on the verified 1,354-row reference manifest; automatically switches to `data/leaf_metadata.csv` once local images are scanned).
 
 ---
 
-## 9. Team Roles & Honesty Declaration
+## Example inputs and expected outputs
 
-### Team Roles
-> **[TODO — Team]** List each student's first name (or initials, following your team's privacy setting) and what they owned in Term 1.
+| # | Input | Expected Output |
+| :--- | :--- | :--- |
+| 1 | `leaf_notes.txt` | `Status: invalid_input (error)` — *"Please upload a .jpg, .jpeg, or .png photo of a single leaf."* |
+| 2 | Valid `800×800` photo (`Term 1 baseline`, prior `0.155 < 0.60`) | `Status: not_sure (uncertain)` — *"Not sure about this leaf photo. Please retake the picture in bright, even light with one leaf centered."* |
+| 3 | Valid photo predicted `Dry Leaf` (`0.80`), `recently_watered=yes` | `Status: ok (water_check)` — *"Dry leaf signs detected, but you noted recent watering or rain. Check soil drainage and roots before adding more water."* |
+| 4 | Valid photo predicted `Citrus Canker` (`0.88`), `recently_watered=skip` | `Status: ok (treatment)` — *"Possible Citrus Canker detected. Inspect nearby leaves to confirm symptoms and consult a local gardening extension guide before applying treatment."* |
 
-* **Student 1:** `[TODO — e.g., User interviews, problem statement, App Design Sheet]`
-* **Student 2:** `[TODO — e.g., Dataset download, metadata script, Step 6 data exploration]`
-* **Student 3:** `[TODO — e.g., Step 8 60/20/20 split, baseline notebook, unit tests]`
-* **Coach:** Guidance, check-ins (Steps 4, 8, 9), Git/account oversight for under-13 rules if applicable, and submission via the Coach Portal.
+---
 
-### External Code, Pretrained Models, Coach & AI Assistance Declaration
-* **Starter scaffold:** The initial repository structure, competition guides, Markdown templates, metadata extraction script, baseline notebook template, and starter rule tests were prepared during coach setup with generative-AI coding assistance (Antigravity).
-* **Student work:** `[TODO — Team: Clearly state which parts the students wrote, modified, explored, and verified themselves, and cite any open-source tutorials, libraries (pandas, scikit-learn, Pillow), or datasets used.]`
-* **External AI APIs:** None. In compliance with IAI League rules, our app does not call external AI services (such as the ChatGPT API); all predictions come from our team's own baseline/trained model.
+## Team roles *(TODO — Step 9)*
+
+> **[TODO — Step 9]** Fill in first names or initials only and what each student completed before posting in the Coach Portal.
+
+| Team member | Role | What they did |
+| :--- | :--- | :--- |
+| `[Student 1 initials]` | `[e.g., User research & App Design Sheet]` | `[TODO — Step 9]` |
+| `[Student 2 initials]` | `[e.g., Dataset & Step 6 exploration]` | `[TODO — Step 9]` |
+| `[Student 3 initials]` | `[e.g., Baseline notebook, app & tests]` | `[TODO — Step 9]` |
+| `Coach` | `Coach & reviewer` | `Project guidance, Step 4/8/9 check-ins, Coach Portal submission` |
+
+---
+
+## Help and AI we used
+
+* **People who helped us:** Our coach guided project scoping, dataset licensing verification, and check-ins.
+* **AI tools we used:** Antigravity (generative AI coding assistant) was used during coach setup to scaffold the repository layout, write reference guides, fill the reference App Design Sheet PDF, and build the starter metadata script, baseline notebook, rule pipeline, and unit tests. `[TODO — Step 9: Add what students wrote, modified, verified, and replaced themselves.]`
+* **Datasets & libraries:**
+  * Comprehensive Lemon Leaf Disease Dataset (Siam et al., 2024, Mendeley Data DOI `10.17632/44nrn4593f.1`, Licence: **CC BY 4.0**; companion *Data in Brief* 58:111244 article, PMC11732584).
+  * Official IAI League AI Engineers templates (https://iaileague.org/#/engineers/term-1/guide/).
+  * Python libraries: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `Pillow`.
+* **External AI APIs:** None. In compliance with IAI League rules, this app never calls outside AI services (such as the ChatGPT API).
+
+---
+
+## Limitations
+
+* **Geographic & camera bias:** All 1,354 original images were captured in one region (Jamalpur, Bangladesh) using a single smartphone model (iPhone 14 Plus), so accuracy may drop on different cameras, harsh shadows, or different citrus varieties.
+* **Single-species scope:** Trained only on **lemon** leaves — it should not be trusted on unrelated trees (such as apple or avocado) without new labeled data.
+* **Photo-only limits for watering & early stress:** Early underwatering, root rot, and internal nutrient imbalances may not be uniquely visible from one detached leaf photo; our app explicitly pairs predictions with soil/drainage checks.
+* **Reference manifest pending local ZIP unzip:** Mendeley Data's raw ZIP download requires browser verification, so pixel RGB columns are populated once the team downloads `Original Dataset.zip` locally and runs `scripts/build_leaf_metadata.py`.

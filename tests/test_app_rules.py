@@ -1,25 +1,35 @@
-"""Unit tests for Step 7 input checks, post-model care rules, and helper functions.
+"""Automated tests for Step 7 checks, rules, responses, CLI app, and Option 1 reference manifest.
 
-Run with either:
+Run directly from repository root (no pytest required — matches official IAIL template):
+    python3 tests/test_app_rules.py
+Or via unittest / pytest:
     python3 -m unittest discover -s tests -v
-or:
     pytest -v
 """
 
 from __future__ import annotations
 
+import csv
+import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
-from app.leaf_care_rules import (
+# Allow running directly as `python3 tests/test_app_rules.py`
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from app.app import format_response, main as cli_main, parse_yes_no_optional  # noqa: E402
+from app.leaf_care_rules import (  # noqa: E402
     MAX_FILE_SIZE_BYTES,
     MajorityClassBaselineModel,
     apply_care_rules,
     run_leaf_care_pipeline,
     validate_image_input,
 )
-from scripts.build_leaf_metadata import map_care_group, write_metadata_csv
+from scripts.build_leaf_metadata import map_care_group, write_metadata_csv  # noqa: E402
 
 
 class TestInputChecks(unittest.TestCase):
@@ -66,6 +76,11 @@ class TestCareRulesAndResponses(unittest.TestCase):
         self.assertEqual(response.care_category, "uncertain")
         self.assertIn("Not sure", response.message)
 
+    def test_out_of_range_confidence_returns_error(self) -> None:
+        response = apply_care_rules("Healthy Leaf", confidence=1.5)
+        self.assertEqual(response.status, "invalid_input")
+        self.assertEqual(response.care_category, "error")
+
     def test_healthy_leaf_response(self) -> None:
         response = apply_care_rules("Healthy Leaf", confidence=0.92)
         self.assertEqual(response.status, "ok")
@@ -98,9 +113,23 @@ class TestCareRulesAndResponses(unittest.TestCase):
         self.assertIn("confirm", response.message.lower())
 
 
-class TestEndToEndPipelineAndMetadataHelpers(unittest.TestCase):
+class TestCliAndEndToEndPipeline(unittest.TestCase):
+    def test_parse_yes_no_optional(self) -> None:
+        self.assertEqual(parse_yes_no_optional("yes"), (True, None))
+        self.assertEqual(parse_yes_no_optional("no"), (False, None))
+        self.assertEqual(parse_yes_no_optional(""), (None, None))
+        val, err = parse_yes_no_optional("maybe")
+        self.assertIsNone(val)
+        self.assertIsNotNone(err)
+
+    def test_cli_main_rejects_bad_extension_via_mock_input(self) -> None:
+        answers = iter(["notes.txt", "no"])
+        response = cli_main(ask=lambda _prompt: next(answers))
+        self.assertEqual(response.status, "invalid_input")
+        self.assertIn("Advice:", format_response(response))
+
     def test_pipeline_with_term1_majority_baseline_triggers_not_sure_when_prior_is_low(self) -> None:
-        baseline = MajorityClassBaselineModel("Healthy Leaf", prior_probability=0.155)
+        baseline = MajorityClassBaselineModel("Healthy Leaf", prior_probability=126 / 812)
         response = run_leaf_care_pipeline(
             "leaf.jpg",
             baseline.predict,
@@ -109,11 +138,13 @@ class TestEndToEndPipelineAndMetadataHelpers(unittest.TestCase):
             file_size_bytes=50_000,
             check_exists=False,
         )
-        # On a balanced 9-class dataset, a majority-class prior (~0.155) is below 0.60,
-        # which demonstrates why our low-confidence guardrail refuses to guess blindly!
+        # On the 9-class dataset, Healthy Leaf prior (~0.155) is below 0.60,
+        # demonstrating why our low-confidence guardrail refuses to guess blindly.
         self.assertEqual(response.status, "not_sure")
         self.assertEqual(response.predicted_label, "Healthy Leaf")
 
+
+class TestMetadataAndReferenceManifest(unittest.TestCase):
     def test_map_care_group_covers_all_four_buckets(self) -> None:
         self.assertEqual(map_care_group("Healthy Leaf"), "healthy")
         self.assertEqual(map_care_group("Dry Leaf"), "water_check")
@@ -144,6 +175,32 @@ class TestEndToEndPipelineAndMetadataHelpers(unittest.TestCase):
             self.assertIn("filename,label,care_group,is_readable", text)
             self.assertIn("Healthy Leaf/img_01.jpg,Healthy Leaf,healthy,True", text)
 
+    def test_reference_manifest_and_splits_match_siam2024_counts(self) -> None:
+        manifest = REPO_ROOT / "data" / "reference_class_manifest.csv"
+        self.assertTrue(manifest.is_file(), "Expected data/reference_class_manifest.csv to exist")
+        with manifest.open(encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 1354)
+        counts = Counter(r["label"] for r in rows)
+        self.assertEqual(len(counts), 9)
+        self.assertEqual(counts["Healthy Leaf"], 210)
+        self.assertEqual(counts["Anthracnose"], 100)
+
+        # Verify 60/20/20 splits are disjoint and cover all 1,354 rows
+        splits_dir = REPO_ROOT / "data" / "splits"
+
+        def read_filenames(csv_path: Path) -> set[str]:
+            with csv_path.open(encoding="utf-8") as handle:
+                return {r["filename"] for r in csv.DictReader(handle)}
+
+        train_files = read_filenames(splits_dir / "reference_train.csv")
+        val_files = read_filenames(splits_dir / "reference_val.csv")
+        test_files = read_filenames(splits_dir / "reference_test_LOCKED.csv")
+        self.assertEqual((len(train_files), len(val_files), len(test_files)), (812, 271, 271))
+        self.assertTrue(train_files.isdisjoint(val_files))
+        self.assertTrue(train_files.isdisjoint(test_files))
+        self.assertTrue(val_files.isdisjoint(test_files))
+
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)

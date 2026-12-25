@@ -24,9 +24,10 @@ env/
 *.pem
 kaggle.json
 
-# Large raw image datasets & archives (document download link in README.md instead)
+# Large raw image datasets, private test data & archives (document download link in README.md instead)
 data/raw/
 data/augmented/
+data/private/
 *.zip
 *.tar.gz
 *.tgz

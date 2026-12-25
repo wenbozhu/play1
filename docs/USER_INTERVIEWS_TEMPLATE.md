@@ -2,6 +2,7 @@
 
 > **Rubric requirement (2 pts):** *"Real problem, why it matters, honest notes from 3 potential users."*
 > **Privacy & safety rule:** Use first names or roles only (no full names, addresses, school names, or faces). If students are under 13, a parent or coach must be present during interviews.
+> **Coach reference example:** See [USER_INTERVIEWS_REFERENCE.md](USER_INTERVIEWS_REFERENCE.md) for a completed benchmark example showing the level of detail judges expect — replace all `[TODO]` fields below with your team's real conversations.
 
 ---
 
