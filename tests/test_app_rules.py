@@ -1,4 +1,4 @@
-"""Automated tests for Step 7 checks, rules, responses, CLI app, and Option 1 reference manifest.
+"""Automated tests for Step 7 checks, rules, responses, CLI app, and Option 1 metadata/splits.
 
 Run directly from repository root (no pytest required — matches official IAIL template):
     python3 tests/test_app_rules.py
@@ -13,7 +13,6 @@ import csv
 import sys
 import tempfile
 import unittest
-from collections import Counter
 from pathlib import Path
 
 # Allow running directly as `python3 tests/test_app_rules.py`
@@ -149,7 +148,7 @@ class TestCliAndEndToEndPipeline(unittest.TestCase):
         self.assertEqual(response.predicted_label, "Healthy Leaf")
 
 
-class TestMetadataAndReferenceManifest(unittest.TestCase):
+class TestMetadataAndSplits(unittest.TestCase):
     def test_map_care_group_covers_all_four_buckets(self) -> None:
         self.assertEqual(map_care_group("Healthy Leaf"), "healthy")
         self.assertEqual(map_care_group("Dry Leaf"), "water_check")
@@ -180,31 +179,30 @@ class TestMetadataAndReferenceManifest(unittest.TestCase):
             self.assertIn("filename,label,care_group,is_readable", text)
             self.assertIn("Healthy Leaf/img_01.jpg,Healthy Leaf,healthy,True", text)
 
-    def test_reference_manifest_and_splits_match_siam2024_counts(self) -> None:
-        manifest = REPO_ROOT / "data" / "reference_class_manifest.csv"
-        self.assertTrue(manifest.is_file(), "Expected data/reference_class_manifest.csv to exist")
-        with manifest.open(encoding="utf-8") as handle:
-            rows = list(csv.DictReader(handle))
-        self.assertEqual(len(rows), 1354)
-        counts = Counter(r["label"] for r in rows)
-        self.assertEqual(len(counts), 9)
-        self.assertEqual(counts["Healthy Leaf"], 210)
-        self.assertEqual(counts["Anthracnose"], 100)
+    def test_notebook_uses_leaf_metadata_and_splits_are_disjoint_if_present(self) -> None:
+        nb_text = (REPO_ROOT / "notebooks" / "01_explore_and_baseline.ipynb").read_text(encoding="utf-8")
+        self.assertIn("leaf_metadata.csv", nb_text)
+        self.assertNotIn("reference_manifest", nb_text)
+        self.assertIn("random_state=42", nb_text)
+        self.assertIn("stratify=y", nb_text)
 
-        # Verify 60/20/20 splits are disjoint and cover all 1,354 rows
+        # If local leaf_metadata.csv and splits have been generated, verify zero leakage
         splits_dir = REPO_ROOT / "data" / "splits"
+        split_paths = [
+            splits_dir / "train.csv",
+            splits_dir / "val.csv",
+            splits_dir / "test_LOCKED.csv",
+        ]
+        if all(p.is_file() for p in split_paths):
+            def read_filenames(csv_path: Path) -> set[str]:
+                with csv_path.open(encoding="utf-8") as handle:
+                    return {r["filename"] for r in csv.DictReader(handle)}
 
-        def read_filenames(csv_path: Path) -> set[str]:
-            with csv_path.open(encoding="utf-8") as handle:
-                return {r["filename"] for r in csv.DictReader(handle)}
-
-        train_files = read_filenames(splits_dir / "reference_train.csv")
-        val_files = read_filenames(splits_dir / "reference_val.csv")
-        test_files = read_filenames(splits_dir / "reference_test_LOCKED.csv")
-        self.assertEqual((len(train_files), len(val_files), len(test_files)), (812, 271, 271))
-        self.assertTrue(train_files.isdisjoint(val_files))
-        self.assertTrue(train_files.isdisjoint(test_files))
-        self.assertTrue(val_files.isdisjoint(test_files))
+            train_files, val_files, test_files = (read_filenames(p) for p in split_paths)
+            self.assertTrue(train_files.isdisjoint(val_files))
+            self.assertTrue(train_files.isdisjoint(test_files))
+            self.assertTrue(val_files.isdisjoint(test_files))
+            self.assertEqual(len(train_files) + len(val_files) + len(test_files), 1354)
 
     def test_resolve_class_root_unwraps_nested_zip_and_ignores_macosx(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

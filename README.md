@@ -15,8 +15,8 @@ One-line summary: **Lemon Leaf Health Assistant classifies a photo of a lemon tr
 | :--- | :--- | :--- |
 | **1. Problem & users** *(2 pts)* | `README.md` (*The problem* & *Our users*), [docs/USER_INTERVIEWS_REFERENCE.md](docs/USER_INTERVIEWS_REFERENCE.md), [docs/USER_INTERVIEWS_TEMPLATE.md](docs/USER_INTERVIEWS_TEMPLATE.md) | **Reference ready** *(replace sample interviews with 3 real interviews before Step 9)* |
 | **2. Requirements, metric & App Design Sheet** *(2 pts)* | `README.md` (*Requirements* & *Measure of success*), filled PDF [docs/app-design-sheet.pdf](docs/app-design-sheet.pdf), [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md) | **Reference ready** |
-| **3. Dataset & 3 exploration facts** *(2 pts)* | `README.md` (*Dataset*), [data/reference_class_manifest.csv](data/reference_class_manifest.csv), [docs/images/class_distribution.png](docs/images/class_distribution.png), [scripts/build_leaf_metadata.py](scripts/build_leaf_metadata.py) | **Reference ready** *(download `Original Dataset.zip` locally to add pixel RGB stats)* |
-| **4. Baseline scored on validation & explained** *(2 pts)* | Executed [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb), `data/splits/reference_*.csv`, `README.md` (*Baseline score* & *Results table*) | **Reference ready** *(exact 60/20/20 validation metrics; test set locked)* |
+| **3. Dataset & 3 exploration facts** *(2 pts)* | `README.md` (*Dataset*), [data/README.md](data/README.md), [docs/images/class_distribution.png](docs/images/class_distribution.png), [scripts/build_leaf_metadata.py](scripts/build_leaf_metadata.py) | **Reference ready** *(download `Original Dataset.zip` locally to build `data/leaf_metadata.csv`)* |
+| **4. Baseline scored on validation & explained** *(2 pts)* | [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb), `data/splits/{train,val,test_LOCKED}.csv`, `README.md` (*Baseline score* & *Results table*) | **Reference ready** *(exact 60/20/20 validation metrics; test set locked)* |
 | **5. Repository & Step 9 Submission** *(2 pts)* | Runnable [app/app.py](app/app.py), [app/leaf_care_rules.py](app/leaf_care_rules.py), [tests/test_app_rules.py](tests/test_app_rules.py), [docs/COACH_GUIDE.md](docs/COACH_GUIDE.md) | **Step 9 open** *(fill Team roles, verify incognito link, upload ZIP to Coach Portal)* |
 
 ---
@@ -73,11 +73,11 @@ We will know it works if **in Term 2 our trained model beats the Term 1 majority
 
 No private data: see [data/README.md](data/README.md).
 
-### 3 Real Exploration Facts (Step 6 — from Executed Notebook)
+### 3 Real Exploration Facts (Step 6)
 
 ![Option 1 Lemon Leaf Dataset Class Distribution](docs/images/class_distribution.png)
 
-1. **Missing values & image consistency:** All **1,354 original images** are standardized to **`800×800` pixels** in `.jpg` format with **0 missing labels** and **0 unreadable entries** in the verified manifest ([data/reference_class_manifest.csv](data/reference_class_manifest.csv)). *(Note: Mendeley Data's raw ZIP download uses a browser verification gate, so pixel-level RGB statistics `mean_r`/`mean_g`/`mean_b`/`green_ratio` are left blank in the reference manifest and populate automatically once you unzip `Original Dataset.zip` into `data/raw/` and run `scripts/build_leaf_metadata.py`.)*
+1. **Missing values & image consistency:** All **1,354 original images** are standardized to **`800×800` pixels** in `.jpg` format with **0 missing labels** and **0 unreadable entries** once extracted into `data/leaf_metadata.csv` via `scripts/build_leaf_metadata.py`.
 2. **Class counts & 2.10× imbalance:** Class sizes range from **210** (`Healthy Leaf`, 15.5%) down to **100** (`Anthracnose`, 7.4%) — a **2.10× imbalance ratio**:
    * `Healthy Leaf`: 210 (15.5%) | `Deficiency Leaf`: 193 (14.3%) | `Dry Leaf`: 186 (13.7%)
    * `Citrus Canker`: 178 (13.1%) | `Sooty Mould`: 153 (11.3%) | `Curl Virus`: 115 (8.5%)
@@ -103,10 +103,10 @@ Leaf photo      .jpg/.png,       Own model       conf < 0.60,    Clear grower
 
 ## Baseline score (Step 8 — Verified on Validation Set)
 
-From executed [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) using a single reproducible stratified split (`random_state=42`):
-* **Train:** `812` images (60.0%) → `data/splits/reference_train.csv`
-* **Validation:** `271` images (20.0%) → `data/splits/reference_val.csv`
-* **Test (LOCKED until Term 3):** `271` images (20.0%) → `data/splits/reference_test_LOCKED.csv` *(never inspected or scored)*
+From [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) using a single reproducible stratified split (`random_state=42`) on `data/leaf_metadata.csv`:
+* **Train:** `812` images (60.0%) → `data/splits/train.csv`
+* **Validation:** `271` images (20.0%) → `data/splits/val.csv`
+* **Test (LOCKED until Term 3):** `271` images (20.0%) → `data/splits/test_LOCKED.csv` *(never inspected or scored)*
 
 * **Primary 9-class baseline (`DummyClassifier(strategy="most_frequent")`):**
   * Always predicts: **`Healthy Leaf`**
@@ -152,7 +152,7 @@ From executed [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and
 ## How to run it
 
 ```bash
-# 1. Run all automated Step 7 rule, CLI, and manifest tests (stdlib only — no pip needed)
+# 1. Run all automated Step 7 rule, CLI, and metadata tests (stdlib only — no pip needed)
 python3 tests/test_app_rules.py
 
 # 2. Run the interactive Term 1 CLI app
@@ -163,7 +163,7 @@ pip install -r requirements.txt
 python3 scripts/build_leaf_metadata.py --input-dir data/raw --output-csv data/leaf_metadata.csv
 ```
 
-* **Notebooks:** Open [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) in Jupyter or Google Colab (already executed with saved outputs on the verified 1,354-row reference manifest; automatically switches to `data/leaf_metadata.csv` once local images are scanned).
+* **Notebooks:** Open [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) in Jupyter or Google Colab after generating `data/leaf_metadata.csv` (or uploading `leaf_metadata.csv` in Colab) and run **Restart & Run All**.
 
 ---
 
@@ -208,4 +208,3 @@ python3 scripts/build_leaf_metadata.py --input-dir data/raw --output-csv data/le
 * **Geographic & camera bias:** All 1,354 original images were captured in one region (Jamalpur, Bangladesh) using a single smartphone model (iPhone 14 Plus), so accuracy may drop on different cameras, harsh shadows, or different citrus varieties.
 * **Single-species scope:** Trained only on **lemon** leaves — it should not be trusted on unrelated trees (such as apple or avocado) without new labeled data.
 * **Photo-only limits for watering & early stress:** Early underwatering, root rot, and internal nutrient imbalances may not be uniquely visible from one detached leaf photo; our app explicitly pairs predictions with soil/drainage checks.
-* **Reference manifest pending local ZIP unzip:** Mendeley Data's raw ZIP download requires browser verification, so pixel RGB columns are populated once the team downloads `Original Dataset.zip` locally and runs `scripts/build_leaf_metadata.py`.
