@@ -29,7 +29,12 @@ from app.leaf_care_rules import (  # noqa: E402
     run_leaf_care_pipeline,
     validate_image_input,
 )
-from scripts.build_leaf_metadata import map_care_group, write_metadata_csv  # noqa: E402
+from scripts.build_leaf_metadata import (  # noqa: E402
+    iter_class_images,
+    map_care_group,
+    resolve_class_root,
+    write_metadata_csv,
+)
 
 
 class TestInputChecks(unittest.TestCase):
@@ -200,6 +205,21 @@ class TestMetadataAndReferenceManifest(unittest.TestCase):
         self.assertTrue(train_files.isdisjoint(val_files))
         self.assertTrue(train_files.isdisjoint(test_files))
         self.assertTrue(val_files.isdisjoint(test_files))
+
+    def test_resolve_class_root_unwraps_nested_zip_and_ignores_macosx(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            raw = Path(tmpdir) / "raw"
+            nested = raw / "Original Dataset"
+            (nested / "Healthy Leaf").mkdir(parents=True)
+            (nested / "Dry Leaf").mkdir(parents=True)
+            (raw / "__MACOSX" / "Original Dataset").mkdir(parents=True)
+            (nested / "Healthy Leaf" / "h1.jpg").write_bytes(b"fake")
+            (nested / "Dry Leaf" / "d1.jpg").write_bytes(b"fake")
+            (raw / "__MACOSX" / "Original Dataset" / "._h1.jpg").write_bytes(b"fake")
+
+            self.assertEqual(resolve_class_root(raw), nested)
+            found = [(lbl, p.name) for lbl, p in iter_class_images(raw)]
+            self.assertEqual(found, [("Dry Leaf", "d1.jpg"), ("Healthy Leaf", "h1.jpg")])
 
 
 if __name__ == "__main__":

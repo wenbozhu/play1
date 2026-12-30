@@ -34,12 +34,46 @@ def map_care_group(label: str) -> str:
     return "treatment"
 
 
+IGNORED_DIR_NAMES = {"__MACOSX"}
+
+
+def resolve_class_root(input_dir: Path) -> Path:
+    """Unwrap a single nested archive wrapper folder (e.g., data/raw/Original Dataset/)."""
+    current = input_dir
+    while True:
+        subdirs = sorted(
+            p for p in current.iterdir()
+            if p.is_dir() and not p.name.startswith(".") and p.name not in IGNORED_DIR_NAMES
+        )
+        direct_images = [
+            p for p in current.iterdir()
+            if p.is_file() and p.suffix.lower() in ALLOWED_EXTENSIONS
+        ]
+        if len(subdirs) == 1 and not direct_images:
+            child_subdirs = [
+                p for p in subdirs[0].iterdir()
+                if p.is_dir() and not p.name.startswith(".") and p.name not in IGNORED_DIR_NAMES
+            ]
+            if len(child_subdirs) >= 2:
+                current = subdirs[0]
+                continue
+        return current
+
+
 def iter_class_images(input_dir: Path) -> Iterable[tuple[str, Path]]:
     """Yield (class_label, image_path) pairs sorted deterministically."""
-    for class_dir in sorted(p for p in input_dir.iterdir() if p.is_dir()):
+    class_root = resolve_class_root(input_dir)
+    for class_dir in sorted(
+        p for p in class_root.iterdir()
+        if p.is_dir() and not p.name.startswith(".") and p.name not in IGNORED_DIR_NAMES
+    ):
         label = class_dir.name
         for img_path in sorted(class_dir.rglob("*")):
-            if img_path.is_file() and img_path.suffix.lower() in ALLOWED_EXTENSIONS:
+            if (
+                img_path.is_file()
+                and not img_path.name.startswith(".")
+                and img_path.suffix.lower() in ALLOWED_EXTENSIONS
+            ):
                 yield label, img_path
 
 
@@ -86,9 +120,12 @@ def extract_image_features(image_path: Path) -> Dict[str, object]:
 
 def build_metadata_rows(input_dir: Path) -> List[Dict[str, object]]:
     """Build metadata dictionaries for all images found under class subfolders."""
+    class_root = resolve_class_root(input_dir)
+    if class_root != input_dir:
+        print(f"Auto-detected nested class folder root: {class_root}")
     rows: List[Dict[str, object]] = []
-    for label, img_path in iter_class_images(input_dir):
-        rel_path = img_path.relative_to(input_dir).as_posix()
+    for label, img_path in iter_class_images(class_root):
+        rel_path = img_path.relative_to(class_root).as_posix()
         feats = extract_image_features(img_path)
         rows.append(
             {
