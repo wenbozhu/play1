@@ -1,6 +1,4 @@
-# Trigger Ai-Lemon Leaf Health Assistant
-
-> IAIL Engineers template. Replace every part in [square brackets] and delete the hints in *italics* when you are done.
+# Trigger AI — Lemon Leaf Health Assistant
 
 Trigger AI sorts a single lemon leaf photo into 9 health categories to tell growers whether their tree is healthy or needs water, nutrients, or pest and disease care.
 
@@ -8,27 +6,21 @@ Trigger AI sorts a single lemon leaf photo into 9 health categories to tell grow
 
 Backyard citrus growers and community garden caretakers have a problem with telling whether stressed lemon leaves need water, fertilizer, or pest and disease treatment when they inspect their trees each week. We know because yellowing, curling, and spotting look almost identical to everyday gardeners, and 3 growers told us they often guess wrong—watering or spraying unnecessarily instead of fixing the real issue. Our AI will sort a single lemon leaf photo into 9 health categories (grouped into Healthy, Water Check, Nutrition, or Disease/Pest Treatment) from 1,354 labeled leaf photos (Siam et al., 2024, CC BY 4.0), so that growers can take the right first step early and save their fruit. We will know it works if recall of sick or stressed leaves beats our Term 1 baseline of 0.000 to reach at least 0.85 on our validation set.
 
-*Example: Busy plant owners have a problem with forgetting to water when they are away for a few days. We know because we saw two dried-out plants in our classroom and 3 users told us they never know when to water. Our AI will predict whether a plant needs water from soil dryness, days since watering, temperature and sunlight, so that plant owners can water at the right time. We will know it works if validation accuracy beats the baseline by at least 15 percentage points.*
-
 ## Our users
 
-Notes from talking to 3 people who would use the app.
+Notes from talking to 3 people who would use the app:
+
 | User | What they told us | What we changed because of it |
 |---|---|---|
-|Backyard Meyer lemon grower|"When leaves curl or turn yellow, I can't tell underwatering from overwatering or iron deficiency—adding extra water once made root rot worse." |Added a recent watering/rain check so Dry Leaf results tell growers to test soil moisture 2 inches deep and check root drainage before adding water. |
-| Community garden volunteer |"Volunteers sometimes want to spray pesticide right after seeing spots; I'd want the app to say when it's unsure and remind us to check." |Made the AI say "Not sure" when confidence is under 0.60, and added a confirm-before-spraying reminder instead of recommending chemical sprays. |
-| Local plant nursery staff member | "People bring blurry photos taken in deep shadow, and missing an active pest or blight hurts a tree way more than an extra manual check."|Blocked tiny or broken photos (under 64×64 pixels) before running the AI, and chose recall of sick or stressed leaves as our main measure of success.|
+| Backyard Meyer lemon grower | "When leaves curl or turn yellow, I can't tell underwatering from overwatering or iron deficiency—adding extra water once made root rot worse." | Added a recent watering/rain check so Dry Leaf results tell growers to test soil moisture 2 inches deep and check root drainage before adding water. |
+| Community garden volunteer | "Volunteers sometimes want to spray pesticide right after seeing spots; I'd want the app to say when it's unsure and remind us to check." | Made the AI say "Not sure" when confidence is under 0.60, and added a confirm-before-spraying reminder instead of recommending chemical sprays. |
+| Local plant nursery staff member | "People bring blurry photos taken in deep shadow, and missing an active pest or blight hurts a tree way more than an extra manual check." | Blocked tiny or broken photos (under 64×64 pixels) before running the AI, and chose recall of sick or stressed leaves as our main measure of success. |
 
 ## Requirements
 
-2 to 4 things the app must do. Each one must be **measurable**.
-
 1. Block broken files, unsupported file types, files over 10 MB, or images smaller than 64×64 pixels with a clear error message before running the AI.
-
 2. If the AI's top confidence score is under 0.60, say "Not sure" and ask for a clearer photo in bright, even light instead of guessing.
-
-3. Never recommend chemical sprays; for Dry Leaf results, ask about recent rain or watering so growers check soil moisture 2 inches deep or check root 
-drainage before adding water.
+3. Never recommend chemical sprays; for Dry Leaf results, ask about recent rain or watering so growers check soil moisture 2 inches deep or check root drainage before adding water.
 
 ## Measure of success and why
 
@@ -105,16 +97,16 @@ The simplest possible "model" we must beat (from [notebooks/01_explore_and_basel
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r libs.txt
 
-# Run the app and automated tests
-python3 app/app.py
-python3 tests/test_app.py
+# Run the exploration & baseline notebook locally (or open in Google Colab)
+jupyter notebook notebooks/01_explore_and_baseline.ipynb
 ```
 
-Notebooks: open [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) in Google Colab or Jupyter (reads `data/leaf_metadata.csv`, checks 3 exploration facts, creates the 60/20/20 splits in `data/splits/`, and computes the validation baseline).
+- **Notebooks:** Open [notebooks/01_explore_and_baseline.ipynb](notebooks/01_explore_and_baseline.ipynb) in Google Colab or Jupyter (reads `data/leaf_metadata.csv`, checks 3 exploration facts, creates the 60/20/20 splits in `data/splits/`, and computes the validation baseline).
+- **Starter template files:** `app/app.py`, `tests/test_app.py`, `data/plant_pal_demo.csv`, and `notebooks/Term1_Baseline.ipynb` are kept from the IAI League starter template for reference; the Lemon Leaf app code and automated tests specified in [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md) will be wired up in Term 2.
 
 ## Example inputs and expected outputs
 
-Matches [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md):
+Designed inputs and expected outputs matching [docs/APP_DESIGN_SHEET.md](docs/APP_DESIGN_SHEET.md) (to be implemented in `app/app.py` in Term 2):
 
 | # | Input | Expected output |
 |---|---|---|
@@ -130,12 +122,10 @@ Use first names or initials only. *(TODO: fill in before final submission.)*
 | Team member | Role | What they did |
 |---|---|---|
 | [Initials] | Data & exploration lead | Built `data/leaf_metadata.csv`, verified 3 exploration facts, created frozen 60/20/20 splits |
-| [Initials] | App design & tests | Completed App Design Sheet, input checks, safety rules, and unit tests |
+| [Initials] | App design & baseline | Completed App Design Sheet (`docs/APP_DESIGN_SHEET.md`) and baseline evaluation |
 | [Initials] | User research & README | Conducted 3 grower interviews, wrote requirements, success metric, and README |
 
 ## Help and AI we used
-
-Be honest. Using help is fine — hiding it is not.
 
 - **People who helped us:** Our coach guided project scoping, dataset licensing verification, and repository/split reviews.
 - **AI tools we used:** `[TODO: list any AI tools used, what the team asked, and what the team wrote/verified themselves.]` No external AI APIs (such as the ChatGPT API) are called by our app.
