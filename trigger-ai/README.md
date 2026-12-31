@@ -83,13 +83,6 @@ The simplest possible "model" we must beat (from [notebooks/01_explore_and_basel
 - **Term 1 baseline error pattern:** Every single sick or stressed leaf in the validation set (`229 / 271`, 84.5%) is misclassified as `Healthy Leaf`.
 - **What we will focus on in Term 2:** Inspect the validation confusion matrix for visually similar disease pairs documented by Siam et al. (2024)—especially `Bacterial Blight` vs. `Citrus Canker` and `Anthracnose` vs. `Citrus Canker`—and check that our image model catches localized leaf spots where whole-image RGB averages overlap with `Healthy Leaf`.
 
-## Responsible AI checklist
-
-- [x] **Privacy:** No real names, faces, contact details, school names, or other personal data appear in our dataset, code, screenshots, or documentation (sensitive local files stay in gitignored `data/private/`).
-- [x] **Bias:** Documented single-region (Jamalpur, Bangladesh), single-camera (iPhone 14 Plus), single-species (lemon leaves only), and 2.10× class imbalance biases in *Limitations* below.
-- [x] **Credits:** Dataset (Siam et al., 2024, CC BY 4.0), libraries, official templates, and outside/AI help are listed with links and licences below.
-- [x] **Limitations:** Documented when the app may be wrong and added `"Not sure"` (`confidence < 0.60`), soil/drainage check, and confirm-before-spraying safety rules.
-
 ## How to run it
 
 ```bash
@@ -114,25 +107,6 @@ Designed inputs and expected outputs matching [docs/APP_DESIGN_SHEET.md](docs/AP
 | 2 | Valid lemon leaf photo with confidence `< 0.60` (e.g., Term 1 baseline prior `0.155`) | `Not sure about this leaf photo. Please retake the picture in bright, even light with one leaf centered.` |
 | 3 | `Dry Leaf` (`0.80`), recently watered = `yes` | `Dry leaf signs detected, but you noted recent watering or rain. Check soil drainage and roots before adding more water.` |
 | 4 | `Citrus Canker` (`0.88`), recently watered = `skip` | `Possible Citrus Canker detected. Inspect nearby leaves to confirm symptoms and consult a local gardening extension guide before applying treatment.` |
-
-## Team roles
-
-Use first names or initials only. *(TODO: fill in before final submission.)*
-
-| Team member | Role | What they did |
-|---|---|---|
-| [Initials] | Data & exploration lead | Built `data/leaf_metadata.csv`, verified 3 exploration facts, created frozen 60/20/20 splits |
-| [Initials] | App design & baseline | Completed App Design Sheet (`docs/APP_DESIGN_SHEET.md`) and baseline evaluation |
-| [Initials] | User research & README | Conducted 3 grower interviews, wrote requirements, success metric, and README |
-
-## Help and AI we used
-
-- **People who helped us:** Our coach guided project scoping, dataset licensing verification, and repository/split reviews.
-- **AI tools we used:** `[TODO: list any AI tools used, what the team asked, and what the team wrote/verified themselves.]` No external AI APIs (such as the ChatGPT API) are called by our app.
-- **Datasets, templates & libraries:**
-  - *Comprehensive Lemon Leaf Disease Dataset* (Siam et al., 2024, Mendeley Data DOI `10.17632/44nrn4593f.1`, Licence: **CC BY 4.0**; companion *Data in Brief* 58:111244 article, PMC11732584).
-  - Official IAI League AI Engineers templates (https://iaileague.org/#/engineers/term-1/guide/).
-  - Python libraries: `numpy`, `pandas`, `scikit-learn`, `Pillow`, `jupyter`, `pytest` (listed in `libs.txt`).
 
 ## Limitations
 
